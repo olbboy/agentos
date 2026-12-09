@@ -24,6 +24,7 @@ brew install --cask ageos
 # Or build from source
 swift build -c release
 mkdir -p ~/.ageos/bin && cp .build/release/ageos .build/release/ageos-mcp ~/.ageos/bin/
+cp -R .build/release/*.bundle ~/.ageos/bin/   # resources the binaries load at startup
 export PATH="$HOME/.ageos/bin:$PATH"
 
 # Pull a skill library

@@ -4,6 +4,7 @@
 ```bash
 swift build -c release
 mkdir -p ~/.ageos/bin && cp .build/release/ageos .build/release/ageos-mcp ~/.ageos/bin/
+cp -R .build/release/*.bundle ~/.ageos/bin/   # resources the binaries load at startup
 export PATH="$HOME/.ageos/bin:$PATH"        # add this to your shell rc
 ./scripts/generate-completions.sh            # zsh/bash/fish completions
 ```

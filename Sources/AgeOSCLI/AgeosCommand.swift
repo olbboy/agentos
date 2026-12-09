@@ -7,7 +7,7 @@ struct AgeosCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "ageos",
         abstract: "Manage and distribute Agent Skills and MCP servers from one central library.",
-        version: "0.1.0",
+        version: AgeOSVersion.current,
         subcommands: [SourceCommand.self, ListCommand.self, ReindexCommand.self,
                       EnableCommand.self, DisableCommand.self, TargetsCommand.self, DoctorCommand.self,
                       McpCommand.self,
