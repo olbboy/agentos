@@ -11,9 +11,28 @@ rm -rf "$DIST" && mkdir -p "$DIST"
 echo "== 1/4 CLI (release) =="
 cd "$ROOT"
 swift build -c release
+BIN_DIR="$(swift build -c release --show-bin-path)"
 CLI_STAGE="$DIST/ageos-cli-$VERSION-arm64"
 mkdir -p "$CLI_STAGE"
-cp .build/release/ageos .build/release/ageos-mcp "$CLI_STAGE/"
+cp "$BIN_DIR/ageos" "$BIN_DIR/ageos-mcp" "$CLI_STAGE/"
+# SwiftPM resource bundles must sit next to the binaries: without
+# AgeOS_AgeOSCore.bundle the CLI aborts at startup on every machine but the
+# one that built it (its only fallback is this build directory).
+for bundle in "$BIN_DIR"/*.bundle; do
+  case "$bundle" in *Tests.bundle) continue ;; esac  # test fixtures left by `swift test`
+  cp -R "$bundle" "$CLI_STAGE/"
+done
+
+# Smoke test with the build-directory bundle hidden, so a pass proves the
+# staged copy is the one loaded. Also catches a version string left behind.
+CORE_BUNDLE="$BIN_DIR/AgeOS_AgeOSCore.bundle"
+mv "$CORE_BUNDLE" "$CORE_BUNDLE.hidden"
+trap 'mv "$CORE_BUNDLE.hidden" "$CORE_BUNDLE" 2>/dev/null || true' EXIT
+"$CLI_STAGE/ageos" targets >/dev/null
+REPORTED="$("$CLI_STAGE/ageos" --version)"
+mv "$CORE_BUNDLE.hidden" "$CORE_BUNDLE"
+trap - EXIT
+[ "$REPORTED" = "${VERSION#v}" ] || { echo "ageos --version says $REPORTED, tag is $VERSION"; exit 1; }
 ./scripts/generate-completions.sh "$CLI_STAGE/ageos" "$CLI_STAGE/completions" >/dev/null
 
 echo "== 2/4 App =="

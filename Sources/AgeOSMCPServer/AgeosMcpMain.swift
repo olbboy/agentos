@@ -10,7 +10,7 @@ struct AgeosMcpMain {
     static func main() async throws {
         let server = Server(
             name: "ageos",
-            version: "0.1.0",
+            version: AgeOSVersion.current,
             capabilities: .init(tools: .init(listChanged: false))
         )
 
