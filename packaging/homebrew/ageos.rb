@@ -3,8 +3,8 @@
 # is cleared with:
 #   find /Applications/AgeOS.app -exec xattr -d com.apple.quarantine {} \; 2>/dev/null
 cask "ageos" do
-  version "0.3.0"
-  sha256 "2314a78f055438034bba6589e2db9b32ee426465b3fa84c3dd1739a989c25799"
+  version "0.3.1"
+  sha256 "0a40ca9d1bb2f3b0146be366d9ab6002492f0990bffc653bcc3a8f3a64977ebd"
 
   url "https://github.com/olbboy/agentos/releases/download/v#{version}/AgeOS-v#{version}.zip"
   name "AgeOS"
